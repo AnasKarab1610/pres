@@ -157,6 +157,30 @@
     });
   });
 
+
+  // =========================================================
+  // 3B. CHARACTER IMAGE SLOTS (PNG Pose with SVG Fallback)
+  // =========================================================
+  document.querySelectorAll('.char-img-slot').forEach((slot) => {
+    const img = slot.querySelector('img');
+    const fb = slot.querySelector('.char-svg-fallback');
+    if (!img) return;
+    const onOk = () => {
+      img.style.display = 'block';
+      if (fb) fb.style.display = 'none';
+    };
+    const onErr = () => {
+      img.style.display = 'none';
+      if (fb) fb.style.display = 'flex';
+    };
+    img.addEventListener('load', onOk);
+    img.addEventListener('error', onErr);
+    if (img.complete) {
+      if (img.naturalWidth > 0) onOk();
+      else onErr();
+    }
+  });
+
   // =========================================================
   // 4. TAB SWITCHERS & SIDEBAR GALLERIES
   // =========================================================

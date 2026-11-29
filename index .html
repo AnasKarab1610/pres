@@ -1,0 +1,3464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3lam — Smart Learning Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      /* =========================================================
+         v7 REFINED OVERRIDES:
+         - Keeps Cover, Related Work, Tech Stack & Diagrams completely untouched
+         - Fixes Agenda (compact 3x3), Scenario Slide (tight cohesive cards, tall borderless character),
+           What is 3lam (balanced spacing, borderless portrait characters, no gold/gray inner boxes),
+           and Single-Portal Slides (large borderless character + evenly spaced bullets)
+         ========================================================= */
+
+      /* 1. Agenda: Restore compact natural card height (no ugly vertical stretching) */
+      .agenda-grid {
+        gap: 20px !important;
+      }
+
+      .agenda-card {
+        padding: 24px 26px !important;
+      }
+
+      .agenda-card h3 {
+        font-size: 21.5px !important;
+      }
+
+      .agenda-card p {
+        font-size: 15.5px !important;
+        line-height: 1.45 !important;
+      }
+
+      /* 2. Slide 3 (Real-Life Scenario): Cohesive tight cards + tall borderless character */
+      .grid-3col {
+        gap: 24px !important;
+      }
+
+      .scenario-card {
+        padding: 22px 24px 24px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        gap: 11px !important;
+      }
+
+      .scenario-visual {
+        height: auto !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin-bottom: 2px !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+      }
+
+      .char-portrait-sm {
+        width: 185px !important;
+        height: 235px !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: center !important;
+        overflow: visible !important;
+      }
+
+      .char-portrait-sm .char-img-slot {
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .char-portrait-sm .char-img-slot img {
+        object-fit: contain !important;
+        object-position: bottom center !important;
+      }
+
+      .char-portrait-sm .char-svg-fallback svg {
+        width: 148px !important;
+        height: 148px !important;
+      }
+
+      .scene-tag {
+        font-size: 12px !important;
+        padding: 5px 13px !important;
+      }
+
+      .scenario-quote {
+        font-size: 19.5px !important;
+        line-height: 1.32 !important;
+      }
+
+      .scenario-desc {
+        font-size: 15.5px !important;
+        line-height: 1.5 !important;
+      }
+
+      .scenario-bridge {
+        margin-top: 20px !important;
+        padding: 17px 28px !important;
+        font-size: 20px !important;
+      }
+
+      /* 3. Slide 5 (What is 3lam?): Natural compact cards + balanced spacing + borderless characters */
+      .overview-hero {
+        padding: 24px 30px !important;
+        margin-bottom: 26px !important;
+      }
+
+      .overview-hero h3 {
+        font-size: 24px !important;
+      }
+
+      .overview-hero p {
+        font-size: 17px !important;
+        line-height: 1.52 !important;
+      }
+
+      .chip {
+        font-size: 14px !important;
+        padding: 8px 16px !important;
+      }
+
+      .role-preview-card {
+        padding: 22px 20px 24px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 11px !important;
+      }
+
+      .char-portrait-md,
+      .char-portrait-md.gold,
+      .char-portrait-md.navy {
+        width: 155px !important;
+        height: 205px !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: center !important;
+        overflow: visible !important;
+        flex-shrink: 0 !important;
+      }
+
+      .char-portrait-md .char-img-slot {
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .char-portrait-md .char-img-slot img {
+        object-fit: contain !important;
+        object-position: bottom center !important;
+      }
+
+      .char-portrait-md .char-svg-fallback svg {
+        width: 124px !important;
+        height: 124px !important;
+      }
+
+      .role-preview-card h3 {
+        font-size: 21px !important;
+      }
+
+      .role-preview-card p {
+        font-size: 15.2px !important;
+        line-height: 1.48 !important;
+      }
+
+      /* 4. Slides 6–9 (Single Portal Per Slide): Large borderless character + evenly spaced larger bullets */
+      .portal-single-grid {
+        grid-template-columns: 410px 1fr !important;
+        gap: 26px !important;
+        height: 555px !important;
+        align-items: stretch !important;
+      }
+
+      .portal-char-card {
+        padding: 24px 24px 28px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 14px !important;
+      }
+
+      .portal-pose-frame {
+        width: 340px !important;
+        height: 405px !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: center !important;
+        overflow: visible !important;
+      }
+
+      .portal-pose-frame .char-img-slot {
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .portal-pose-frame .char-img-slot img {
+        object-fit: contain !important;
+        object-position: bottom center !important;
+      }
+
+      .portal-pose-frame .char-svg-fallback svg {
+        width: 240px !important;
+        height: 240px !important;
+      }
+
+      .portal-char-card h3 {
+        font-size: 25px !important;
+      }
+
+      .portal-role-badge {
+        font-size: 13.5px !important;
+        padding: 6px 18px !important;
+      }
+
+      .portal-features-card {
+        padding: 30px 36px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+      }
+
+      .portal-features-title {
+        font-size: 22px !important;
+        padding-bottom: 14px !important;
+        margin-bottom: 18px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .portal-list-spacious {
+        flex: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+      }
+
+      .portal-list-spacious li {
+        font-size: 19px !important;
+        line-height: 1.48 !important;
+      }
+
+      .portal-list-spacious li::before {
+        font-size: 18px !important;
+        line-height: 1.48 !important;
+      }
+    </style>
+  </head>
+  <body class="hide-corner-logo">
+    <!-- Top Razor-Thin Brand Strip -->
+    <div class="top-accent-bar" aria-hidden="true">
+      <div class="seg-navy"></div>
+      <div class="seg-blue"></div>
+      <div class="seg-gold"></div>
+    </div>
+
+    <!-- Soft Glare-Free Ambient Background with Subtle Academic Symbols -->
+    <div class="bg-canvas" aria-hidden="true">
+      <div class="bg-orb bg-orb-1"></div>
+      <div class="bg-orb bg-orb-2"></div>
+      <svg
+        class="bg-symbols"
+        viewBox="0 0 1440 810"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+      >
+        <circle
+          cx="95"
+          cy="95"
+          r="140"
+          stroke="#1230CE"
+          stroke-opacity="0.075"
+          stroke-width="1.6"
+          stroke-dasharray="7 9"
+        />
+        <circle
+          cx="95"
+          cy="95"
+          r="90"
+          stroke="#131C3F"
+          stroke-opacity="0.05"
+          stroke-width="1.4"
+        />
+        <circle
+          cx="1365"
+          cy="745"
+          r="175"
+          stroke="#EAB64A"
+          stroke-opacity="0.18"
+          stroke-width="2"
+        />
+        <circle
+          cx="1365"
+          cy="745"
+          r="120"
+          stroke="#1230CE"
+          stroke-opacity="0.07"
+          stroke-width="1.5"
+          stroke-dasharray="6 8"
+        />
+        <g
+          transform="translate(62 690) scale(1.35)"
+          stroke="#131C3F"
+          stroke-opacity="0.065"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M22 10L12 5 2 10l10 5 10-5z" />
+          <path d="M6 12v5c3 2 9 2 12 0v-5" />
+        </g>
+        <g
+          transform="translate(1060 44)"
+          stroke="#1230CE"
+          stroke-opacity="0.07"
+          stroke-width="1.6"
+        >
+          <circle cx="20" cy="24" r="6" />
+          <circle cx="72" cy="14" r="5" />
+          <circle cx="96" cy="54" r="7" />
+          <circle cx="42" cy="68" r="5" />
+          <line x1="26" y1="22" x2="67" y2="15" />
+          <line x1="76" y1="18" x2="92" y2="48" />
+          <line x1="25" y1="28" x2="39" y2="63" />
+          <line x1="47" y1="66" x2="89" y2="56" />
+        </g>
+        <g
+          transform="translate(22 380) scale(1.2)"
+          stroke="#1230CE"
+          stroke-opacity="0.06"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="10 6 3 13 10 20" />
+          <polyline points="20 6 27 13 20 20" />
+          <line x1="17" y1="4" x2="13" y2="22" />
+        </g>
+        <g
+          transform="translate(695 748) scale(1.2)"
+          stroke="#131C3F"
+          stroke-opacity="0.055"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2 5h7a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z" />
+          <path d="M24 5h-7a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h8z" />
+        </g>
+        <g
+          transform="translate(1375 350)"
+          stroke="#EAB64A"
+          stroke-opacity="0.22"
+          stroke-width="3.2"
+          stroke-linecap="round"
+        >
+          <line x1="8" y1="20" x2="22" y2="10" />
+          <line x1="12" y1="34" x2="30" y2="30" />
+          <line x1="8" y1="48" x2="24" y2="54" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Fixed-Aspect Auto-Scaling 1440x810 Stage -->
+    <div class="viewport">
+      <div class="stage" id="stage">
+        <!-- Fixed Top-Right 3lam Logo -->
+        <div class="fixed-logo">
+          <img src="./assets/logos/3lam-logo.png" alt="3lam Logo" />
+        </div>
+
+        <!-- =========================================================
+             PRESENTATION DECK (21 SLIDES)
+             ========================================================= -->
+        <main class="deck" id="deck">
+          <!-- ==================== SLIDE 1: COVER (LEFT LOGO + RIGHT 8 TEAM MEMBERS + LARGER SUPERVISION) ==================== -->
+          <section
+            class="slide cover-slide is-active"
+            data-hide-logo="true"
+            data-slide-title="Cover Slide"
+            data-slide-tag="3lam"
+          >
+            <!-- Borderless Top Logos -->
+            <div class="cover-top-logos">
+              <div class="bare-logo-slot">
+                <img
+                  src="./assets/logos/university-logo.png"
+                  alt="University Logo"
+                />
+                <span class="bare-logo-fallback">university-logo.png</span>
+              </div>
+              <div class="bare-logo-slot">
+                <img src="./assets/logos/faculty-logo.png" alt="Faculty Logo" />
+                <span class="bare-logo-fallback">faculty-logo.png</span>
+              </div>
+            </div>
+
+            <!-- Main Row: Big Logo & Title Left + 8 Team Members Right -->
+            <div class="cover-main-split">
+              <div class="cover-brand-col">
+                <img
+                  class="cover-main-logo"
+                  src="./assets/logos/3lam-cover-logo.png"
+                  alt="3lam Cover Logo"
+                />
+                <h1 class="cover-platform-title">
+                  <span class="hl">3lam</span> Smart Learning Platform
+                </h1>
+                <div class="title-accent" style="margin-top: 14px">
+                  <span></span><span></span>
+                </div>
+                <p class="cover-slogan">
+                  Learn <span>Smarter</span>. Track <span>Better</span>.
+                </p>
+              </div>
+
+              <div class="u-card cover-team-card">
+                <div class="cover-team-header">
+                  <span class="cover-team-title"
+                    ><span class="dot"></span>Team Members</span
+                  >
+                  <span class="cover-team-count">8 Students</span>
+                </div>
+                <div class="cover-team-grid">
+                  <div class="cover-member-row">
+                    <span class="cover-member-name"
+                      >Romany Ashraf Kamel Azab</span
+                    >
+                  </div>
+                  <div class="cover-member-row gold-num">
+                    <span class="cover-member-name"
+                      >Adham Ehab Ismael Abdelhamed</span
+                    >
+                  </div>
+                  <div class="cover-member-row gold-num">
+                    <span class="cover-member-name">Anas Emad Karab</span>
+                  </div>
+                  <div class="cover-member-row">
+                    <span class="cover-member-name">Arsany Milad Kamal</span>
+                  </div>
+                  <div class="cover-member-row">
+                    <span class="cover-member-name"
+                      >Ehab Gaber Abdellatif Abdelgawad</span
+                    >
+                  </div>
+                  <div class="cover-member-row gold-num">
+                    <span class="cover-member-name"
+                      >Albaraa Hafez Alharaky</span
+                    >
+                  </div>
+                  <div class="cover-member-row gold-num">
+                    <span class="cover-member-name"
+                      >Ahmed Nady Abdallah abdelmaged</span
+                    >
+                  </div>
+                  <div class="cover-member-row">
+                    <span class="cover-member-name"
+                      >Zeyad Mohamed Samy Ibrahim</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Larger Horizontal Academic Supervision Strip -->
+            <div class="cover-sup-strip">
+              <div class="sup-col">
+                <span class="sup-label">Supervised By</span>
+                <span class="sup-person">Dr. Asmaa Elsaeed</span>
+              </div>
+              <div class="sup-v-divider"></div>
+              <div class="sup-col">
+                <span class="sup-label">Teaching Assistants</span>
+                <div class="sup-tas">
+                  <span>T.A. Habiba Osama</span>
+                  <span class="sep"></span>
+                  <span>T.A. Alaa Bahaa</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 2: AGENDA (UPDATED FOR 23 SLIDES) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Presentation Agenda"
+            data-slide-tag="Agenda"
+          >
+            <header class="slide-header">
+              <span class="section-pill"><span class="dot"></span>Agenda</span>
+              <h2 class="slide-title">Presentation Agenda</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body centered">
+              <div class="agenda-grid">
+                <div class="u-card hoverable agenda-card" data-goto="2">
+                  <div class="agenda-head">
+                    <span class="agenda-num">01</span>
+                    <h3>Real-Life Situation</h3>
+                  </div>
+                  <p>Everyday K–12 scenario across student, parent &amp; teacher</p>
+                </div>
+                <div class="u-card hoverable agenda-card" data-goto="3">
+                  <div class="agenda-head">
+                    <span class="agenda-num">02</span>
+                    <h3>Objectives</h3>
+                  </div>
+                  <p>How 3lam solves each breakdown step by step</p>
+                </div>
+                <div class="u-card hoverable agenda-card" data-goto="4">
+                  <div class="agenda-head">
+                    <span class="agenda-num">03</span>
+                    <h3>Platform Overview</h3>
+                  </div>
+                  <p>What is 3lam &amp; dedicated slides for all 4 portals</p>
+                </div>
+                <div class="u-card hoverable agenda-card gold-num" data-goto="9">
+                  <div class="agenda-head">
+                    <span class="agenda-num">04</span>
+                    <h3>Project Planning</h3>
+                  </div>
+                  <p>MS Project Task Sheet, Gantt Chart &amp; Network</p>
+                </div>
+                <div class="u-card hoverable agenda-card gold-num" data-goto="11">
+                  <div class="agenda-head">
+                    <span class="agenda-num">05</span>
+                    <h3>System Analysis</h3>
+                  </div>
+                  <p>Use Case, Sequence, Activity, Workflow, Class &amp; DB</p>
+                </div>
+                <div class="u-card hoverable agenda-card" data-goto="17">
+                  <div class="agenda-head">
+                    <span class="agenda-num">06</span>
+                    <h3>Related Work</h3>
+                  </div>
+                  <p>Comparing 3lam with K-12 platforms in the market</p>
+                </div>
+                <div class="u-card hoverable agenda-card" data-goto="18">
+                  <div class="agenda-head">
+                    <span class="agenda-num">07</span>
+                    <h3>Block Diagram</h3>
+                  </div>
+                  <p>High-level view of the platform components</p>
+                </div>
+                <div class="u-card hoverable agenda-card" data-goto="19">
+                  <div class="agenda-head">
+                    <span class="agenda-num">08</span>
+                    <h3>System Design</h3>
+                  </div>
+                  <p>Detailed architecture and design diagram</p>
+                </div>
+                <div class="u-card hoverable agenda-card gold-num" data-goto="20">
+                  <div class="agenda-head">
+                    <span class="agenda-num">09</span>
+                    <h3>Solution Approach</h3>
+                  </div>
+                  <p>Technology stack &amp; live prototype screens</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 3: PROBLEM DEFINITION (SCENARIO-BASED) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Problem Definition"
+            data-slide-tag="01 · Problem Definition"
+          >
+            <header class="slide-header">
+              <span class="section-pill"
+                ><span class="dot"></span>01 · Problem Definition</span
+              >
+              <h2 class="slide-title">
+                Imagine This Everyday K–12 Scenario...
+              </h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body centered">
+              <div class="grid-3col">
+                <!-- Scene 01: The Student -->
+                <div class="u-card hoverable scenario-card">
+                  <div class="scenario-visual">
+                    <div class="char-portrait-sm">
+                      <div class="char-img-slot">
+                      <img src="./assets/characters/problem_student.png" alt="The Student" />
+                      <div class="char-svg-fallback"><svg
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Shoulders / Hoodie -->
+                      <path
+                        d="M16 74c2-15 11-22 24-22s22 7 24 22"
+                        fill="#1230CE"
+                      />
+                      <path d="M33 52l7 9 7-9" fill="#FFFFFF" opacity="0.9" />
+                      <!-- Neck -->
+                      <rect
+                        x="35"
+                        y="44"
+                        width="10"
+                        height="9"
+                        rx="4"
+                        fill="#F3C4A4"
+                      />
+                      <!-- Head -->
+                      <circle cx="40" cy="34" r="14" fill="#F7D0B5" />
+                      <!-- Hair / Graduation Cap -->
+                      <path d="M19 22l21-9 21 9-21 9-21-9z" fill="#131C3F" />
+                      <path
+                        d="M29 25v6c0 3 5 5 11 5s11-2 11-5v-6"
+                        fill="#131C3F"
+                      />
+                      <line
+                        x1="59"
+                        y1="22"
+                        x2="59"
+                        y2="33"
+                        stroke="#EAB64A"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                      />
+                      <circle cx="59" cy="35" r="2.6" fill="#EAB64A" />
+                      <!-- Friendly Eyes & Smile -->
+                      <circle cx="35" cy="35" r="1.7" fill="#131C3F" />
+                      <circle cx="45" cy="35" r="1.7" fill="#131C3F" />
+                      <path
+                        d="M36 40.5c2 2 6 2 8 0"
+                        stroke="#131C3F"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                      <!-- Small Book Badge -->
+                      <rect
+                        x="27"
+                        y="61"
+                        width="26"
+                        height="10"
+                        rx="2.5"
+                        fill="#EAB64A"
+                      />
+                      <line
+                        x1="40"
+                        y1="61"
+                        x2="40"
+                        y2="71"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                    </svg></div>
+                    </div>
+                    </div>
+                  </div>
+                  <span class="scene-tag blue">SCENE 01 · THE STUDENT</span>
+                  <h3 class="scenario-quote">
+                    “I scrubbed through a 2-hour video and guessed the quiz.”
+                  </h3>
+                  <p class="scenario-desc">
+                    No in-video focus checks, no instant help when stuck, and
+                    the platform only prints a grade without forcing a retry on
+                    missed concepts.
+                  </p>
+                </div>
+
+                <!-- Scene 02: The Parent -->
+                <div class="u-card hoverable scenario-card">
+                  <div class="scenario-visual">
+                    <div class="char-portrait-sm">
+                      <div class="char-img-slot">
+                      <img src="./assets/characters/problem_parent.png" alt="The Parent" />
+                      <div class="char-svg-fallback"><svg
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Adult Shoulders -->
+                      <path
+                        d="M10 74c2-14 10-20 21-20s19 6 21 20"
+                        fill="#131C3F"
+                      />
+                      <path d="M27 54l4 8 4-8" fill="#EAB64A" />
+                      <!-- Adult Head -->
+                      <rect
+                        x="27"
+                        y="45"
+                        width="8"
+                        height="8"
+                        rx="3"
+                        fill="#EAB896"
+                      />
+                      <circle cx="31" cy="34" r="13" fill="#F5CBB0" />
+                      <path
+                        d="M18 32c0-8 6-13 13-13s13 5 13 13c-3-4-8-5-13-5s-10 1-13 5z"
+                        fill="#131C3F"
+                      />
+                      <!-- Glasses -->
+                      <rect
+                        x="23"
+                        y="32"
+                        width="6.5"
+                        height="4.5"
+                        rx="2"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="32.5"
+                        y="32"
+                        width="6.5"
+                        height="4.5"
+                        rx="2"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                      <line
+                        x1="29.5"
+                        y1="34"
+                        x2="32.5"
+                        y2="34"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M28 40.5c1.8 1.6 4.2 1.6 6 0"
+                        stroke="#131C3F"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                      />
+                      <!-- Child beside Parent -->
+                      <path
+                        d="M44 74c1-10 6-14 13-14s12 4 13 14"
+                        fill="#1230CE"
+                      />
+                      <circle cx="57" cy="48" r="9.5" fill="#F7D0B5" />
+                      <path
+                        d="M48 46c1-6 4.5-8.5 9-8.5s8 2.5 9 8.5c-2.5-2.5-5.5-3.2-9-3.2s-6.5.7-9 3.2z"
+                        fill="#131C3F"
+                      />
+                      <circle cx="54" cy="48.5" r="1.3" fill="#131C3F" />
+                      <circle cx="60" cy="48.5" r="1.3" fill="#131C3F" />
+                      <path
+                        d="M55 52c1.2 1.2 2.8 1.2 4 0"
+                        stroke="#131C3F"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                      />
+                    </svg></div>
+                    </div>
+                    </div>
+                  </div>
+                  <span class="scene-tag gold">SCENE 02 · THE PARENT</span>
+                  <h3 class="scenario-quote">
+                    “I only see a score — I have no idea where my child is weak.”
+                  </h3>
+                  <p class="scenario-desc">
+                    Parents cannot track repeated mistakes per child or weak
+                    chapters without sitting beside them through every recorded
+                    lecture.
+                  </p>
+                </div>
+
+                <!-- Scene 03: The Teacher -->
+                <div class="u-card hoverable scenario-card">
+                  <div class="scenario-visual">
+                    <div class="char-portrait-sm">
+                      <div class="char-img-slot">
+                      <img src="./assets/characters/problem_teacher.png" alt="The Teacher" />
+                      <div class="char-svg-fallback"><svg
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Mini Board Behind -->
+                      <rect
+                        x="52"
+                        y="14"
+                        width="22"
+                        height="17"
+                        rx="3"
+                        fill="#FFFFFF"
+                        stroke="#131C3F"
+                        stroke-width="2"
+                      />
+                      <line
+                        x1="56"
+                        y1="20"
+                        x2="69"
+                        y2="20"
+                        stroke="#1230CE"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <line
+                        x1="56"
+                        y1="25"
+                        x2="65"
+                        y2="25"
+                        stroke="#EAB64A"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <!-- Blazer / Shoulders -->
+                      <path
+                        d="M13 74c2-15 11-22 24-22s22 7 24 22"
+                        fill="#131C3F"
+                      />
+                      <path d="M31 52l6 13 6-13" fill="#FFFFFF" />
+                      <path d="M35 55l2 10 2-10z" fill="#1230CE" />
+                      <!-- Neck & Head -->
+                      <rect
+                        x="32"
+                        y="44"
+                        width="10"
+                        height="9"
+                        rx="4"
+                        fill="#EAB896"
+                      />
+                      <circle cx="37" cy="33" r="13.5" fill="#F6CCB1" />
+                      <path
+                        d="M23.5 31c0-8.5 6-14 13.5-14s13.5 5.5 13.5 14c-3-4-8-5.5-13.5-5.5S26.5 27 23.5 31z"
+                        fill="#131C3F"
+                      />
+                      <!-- Glasses & Smile -->
+                      <circle
+                        cx="32.5"
+                        cy="34"
+                        r="3.4"
+                        stroke="#1230CE"
+                        stroke-width="1.6"
+                        fill="#FFFFFF"
+                        fill-opacity="0.35"
+                      />
+                      <circle
+                        cx="41.5"
+                        cy="34"
+                        r="3.4"
+                        stroke="#1230CE"
+                        stroke-width="1.6"
+                        fill="#FFFFFF"
+                        fill-opacity="0.35"
+                      />
+                      <line
+                        x1="35.9"
+                        y1="34"
+                        x2="38.1"
+                        y2="34"
+                        stroke="#1230CE"
+                        stroke-width="1.6"
+                      />
+                      <path
+                        d="M33.5 40.5c2 1.8 5 1.8 7 0"
+                        stroke="#131C3F"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                      />
+                    </svg></div>
+                    </div>
+                    </div>
+                  </div>
+                  <span class="scene-tag red">SCENE 03 · THE TEACHER</span>
+                  <h3 class="scenario-quote">
+                    “4 hours writing notes &amp; quizzes — and my video might leak.”
+                  </h3>
+                  <p class="scenario-desc">
+                    Manual prep burns out teachers every week, while
+                    unencrypted recordings risk piracy across student groups.
+                  </p>
+                </div>
+              </div>
+
+              <div class="u-card scenario-bridge">
+                So what is the answer?
+                <span>How do we solve all three in one synchronized system?</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 4: OBJECTIVES (HOW 3LAM SOLVES EACH BREAKDOWN) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Project Objectives"
+            data-slide-tag="02 · Objectives"
+          >
+            <header class="slide-header">
+              <span class="section-pill"
+                ><span class="dot"></span>02 · Objectives</span
+              >
+              <h2 class="slide-title">How 3lam Solves Each Breakdown</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body centered">
+              <div class="grid-2x2">
+                <!-- Objective 1 -->
+                <div class="u-card hoverable card-pad">
+                  <div class="card-head">
+                    <div class="icon-badge">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="2" y="4" width="20" height="16" rx="3" />
+                        <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
+                      </svg>
+                    </div>
+                    <h3>Active Video Mastery</h3>
+                  </div>
+                  <ul class="clean-list" style="--bullet: var(--blue)">
+                    <li>Next lesson stays locked until the entry quiz is passed.</li>
+                    <li>Timestamped in-video checkpoints prevent passive scrubbing.</li>
+                    <li>Missed quiz and exam questions return until solved right.</li>
+                  </ul>
+                </div>
+
+                <!-- Objective 2 -->
+                <div class="u-card hoverable card-pad">
+                  <div class="card-head">
+                    <div class="icon-badge gold">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M3 3v18h18" />
+                        <rect x="7" y="12" width="3" height="6" rx="1" />
+                        <rect x="12" y="8" width="3" height="10" rx="1" />
+                        <rect x="17" y="5" width="3" height="13" rx="1" />
+                      </svg>
+                    </div>
+                    <h3>Clear Parent Oversight</h3>
+                  </div>
+                  <ul class="clean-list" style="--bullet: var(--gold)">
+                    <li>Separate per-child view for grades and repeat mistakes.</li>
+                    <li>AI weak-point notes pinpoint what to review next.</li>
+                    <li>Direct wallet top-up, enrollment, and printable reports.</li>
+                  </ul>
+                </div>
+
+                <!-- Objective 3 -->
+                <div class="u-card hoverable card-pad">
+                  <div class="card-head">
+                    <div class="icon-badge">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z" />
+                        <path d="M9 12l2 2 4-4" />
+                      </svg>
+                    </div>
+                    <h3>Teacher Control &amp; Security</h3>
+                  </div>
+                  <ul class="clean-list" style="--bullet: var(--blue)">
+                    <li>AI drafts summaries, cards, and quizzes on video upload.</li>
+                    <li>Nothing goes live without mandatory teacher approval.</li>
+                    <li>HLS encrypted streaming and watermarking deter leaks.</li>
+                  </ul>
+                </div>
+
+                <!-- Objective 4 -->
+                <div class="u-card hoverable card-pad">
+                  <div class="card-head">
+                    <div class="icon-badge gold">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M8 21h8M12 17v4M6 4h12v5a6 6 0 0 1-12 0V4z" />
+                        <path d="M6 6H4a2 2 0 0 0 0 4h2M18 6h2a2 2 0 0 1 0 4h-2" />
+                      </svg>
+                    </div>
+                    <h3>Engagement &amp; Instant Help</h3>
+                  </div>
+                  <ul class="clean-list" style="--bullet: var(--gold)">
+                    <li>Streaks and completed lessons convert into EGP discounts.</li>
+                    <li>24/7 role-aware AI chatbot supports students and parents.</li>
+                    <li>Built for Primary, Prep, and Secondary Arabic &amp; Languages tracks.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 5: OVERVIEW PART 1 — WHAT IS 3LAM? ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Overview — What is 3lam?"
+            data-slide-tag="03 · Platform Overview"
+          >
+            <header class="slide-header">
+              <span class="section-pill"
+                ><span class="dot"></span>03 · Platform Overview</span
+              >
+              <h2 class="slide-title">What is 3lam?</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body centered">
+              <div class="u-card overview-hero">
+                <div class="overview-hero-left">
+                  <div class="icon-badge" style="width: 58px; height: 58px">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      style="width: 30px; height: 30px"
+                    >
+                      <path
+                        d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>A K-12 School Learning Platform</h3>
+                    <p>
+                      3lam is not a general courses website. It is built
+                      specially for school curricula across
+                      <strong>Primary, Prep, and Secondary</strong> stages
+                      (<strong>Arabic &amp; Languages</strong> tracks), powered
+                      by AI to support every user.
+                    </p>
+                  </div>
+                </div>
+                <div class="scope-stack">
+                  <div class="scope-row">
+                    <span class="chip chip-blue">Primary · Prep · Secondary</span>
+                  </div>
+                  <div class="scope-row">
+                    <span class="chip chip-gold">Arabic &amp; Languages</span>
+                    <span class="chip chip-slate">AI-Powered</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-4col">
+                <div class="u-card hoverable role-preview-card">
+                  <div class="char-portrait-md">
+                    <div class="char-img-slot">
+                      <img src="./assets/characters/portal_student.png" alt="Student" />
+                      <div class="char-svg-fallback"><svg
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Shoulders / Hoodie -->
+                      <path
+                        d="M16 74c2-15 11-22 24-22s22 7 24 22"
+                        fill="#1230CE"
+                      />
+                      <path d="M33 52l7 9 7-9" fill="#FFFFFF" opacity="0.9" />
+                      <!-- Neck -->
+                      <rect
+                        x="35"
+                        y="44"
+                        width="10"
+                        height="9"
+                        rx="4"
+                        fill="#F3C4A4"
+                      />
+                      <!-- Head -->
+                      <circle cx="40" cy="34" r="14" fill="#F7D0B5" />
+                      <!-- Hair / Graduation Cap -->
+                      <path d="M19 22l21-9 21 9-21 9-21-9z" fill="#131C3F" />
+                      <path
+                        d="M29 25v6c0 3 5 5 11 5s11-2 11-5v-6"
+                        fill="#131C3F"
+                      />
+                      <line
+                        x1="59"
+                        y1="22"
+                        x2="59"
+                        y2="33"
+                        stroke="#EAB64A"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                      />
+                      <circle cx="59" cy="35" r="2.6" fill="#EAB64A" />
+                      <!-- Friendly Eyes & Smile -->
+                      <circle cx="35" cy="35" r="1.7" fill="#131C3F" />
+                      <circle cx="45" cy="35" r="1.7" fill="#131C3F" />
+                      <path
+                        d="M36 40.5c2 2 6 2 8 0"
+                        stroke="#131C3F"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                      <!-- Small Book Badge -->
+                      <rect
+                        x="27"
+                        y="61"
+                        width="26"
+                        height="10"
+                        rx="2.5"
+                        fill="#EAB64A"
+                      />
+                      <line
+                        x1="40"
+                        y1="61"
+                        x2="40"
+                        y2="71"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                    </svg></div>
+                    </div>
+                  </div>
+                  <h3>Student</h3>
+                  <p>
+                    Interactive lessons, AI study tools, mistake retries, points
+                    &amp; chatbot help.
+                  </p>
+                </div>
+
+                <div class="u-card hoverable role-preview-card">
+                  <div class="char-portrait-md gold">
+                    <div class="char-img-slot">
+                      <img src="./assets/characters/portal_parent.png" alt="Parent" />
+                      <div class="char-svg-fallback"><svg
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Adult Shoulders -->
+                      <path
+                        d="M10 74c2-14 10-20 21-20s19 6 21 20"
+                        fill="#131C3F"
+                      />
+                      <path d="M27 54l4 8 4-8" fill="#EAB64A" />
+                      <!-- Adult Head -->
+                      <rect
+                        x="27"
+                        y="45"
+                        width="8"
+                        height="8"
+                        rx="3"
+                        fill="#EAB896"
+                      />
+                      <circle cx="31" cy="34" r="13" fill="#F5CBB0" />
+                      <path
+                        d="M18 32c0-8 6-13 13-13s13 5 13 13c-3-4-8-5-13-5s-10 1-13 5z"
+                        fill="#131C3F"
+                      />
+                      <!-- Glasses -->
+                      <rect
+                        x="23"
+                        y="32"
+                        width="6.5"
+                        height="4.5"
+                        rx="2"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="32.5"
+                        y="32"
+                        width="6.5"
+                        height="4.5"
+                        rx="2"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                      <line
+                        x1="29.5"
+                        y1="34"
+                        x2="32.5"
+                        y2="34"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M28 40.5c1.8 1.6 4.2 1.6 6 0"
+                        stroke="#131C3F"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                      />
+                      <!-- Child beside Parent -->
+                      <path
+                        d="M44 74c1-10 6-14 13-14s12 4 13 14"
+                        fill="#1230CE"
+                      />
+                      <circle cx="57" cy="48" r="9.5" fill="#F7D0B5" />
+                      <path
+                        d="M48 46c1-6 4.5-8.5 9-8.5s8 2.5 9 8.5c-2.5-2.5-5.5-3.2-9-3.2s-6.5.7-9 3.2z"
+                        fill="#131C3F"
+                      />
+                      <circle cx="54" cy="48.5" r="1.3" fill="#131C3F" />
+                      <circle cx="60" cy="48.5" r="1.3" fill="#131C3F" />
+                      <path
+                        d="M55 52c1.2 1.2 2.8 1.2 4 0"
+                        stroke="#131C3F"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                      />
+                    </svg></div>
+                    </div>
+                  </div>
+                  <h3>Parent</h3>
+                  <p>
+                    Track all children, view AI notes, top up wallets &amp;
+                    print full reports.
+                  </p>
+                </div>
+
+                <div class="u-card hoverable role-preview-card">
+                  <div class="char-portrait-md">
+                    <div class="char-img-slot">
+                      <img src="./assets/characters/portal_teacher.png" alt="Teacher" />
+                      <div class="char-svg-fallback"><svg
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Mini Board Behind -->
+                      <rect
+                        x="52"
+                        y="14"
+                        width="22"
+                        height="17"
+                        rx="3"
+                        fill="#FFFFFF"
+                        stroke="#131C3F"
+                        stroke-width="2"
+                      />
+                      <line
+                        x1="56"
+                        y1="20"
+                        x2="69"
+                        y2="20"
+                        stroke="#1230CE"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <line
+                        x1="56"
+                        y1="25"
+                        x2="65"
+                        y2="25"
+                        stroke="#EAB64A"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <!-- Blazer / Shoulders -->
+                      <path
+                        d="M13 74c2-15 11-22 24-22s22 7 24 22"
+                        fill="#131C3F"
+                      />
+                      <path d="M31 52l6 13 6-13" fill="#FFFFFF" />
+                      <path d="M35 55l2 10 2-10z" fill="#1230CE" />
+                      <!-- Neck & Head -->
+                      <rect
+                        x="32"
+                        y="44"
+                        width="10"
+                        height="9"
+                        rx="4"
+                        fill="#EAB896"
+                      />
+                      <circle cx="37" cy="33" r="13.5" fill="#F6CCB1" />
+                      <path
+                        d="M23.5 31c0-8.5 6-14 13.5-14s13.5 5.5 13.5 14c-3-4-8-5.5-13.5-5.5S26.5 27 23.5 31z"
+                        fill="#131C3F"
+                      />
+                      <!-- Glasses & Smile -->
+                      <circle
+                        cx="32.5"
+                        cy="34"
+                        r="3.4"
+                        stroke="#1230CE"
+                        stroke-width="1.6"
+                        fill="#FFFFFF"
+                        fill-opacity="0.35"
+                      />
+                      <circle
+                        cx="41.5"
+                        cy="34"
+                        r="3.4"
+                        stroke="#1230CE"
+                        stroke-width="1.6"
+                        fill="#FFFFFF"
+                        fill-opacity="0.35"
+                      />
+                      <line
+                        x1="35.9"
+                        y1="34"
+                        x2="38.1"
+                        y2="34"
+                        stroke="#1230CE"
+                        stroke-width="1.6"
+                      />
+                      <path
+                        d="M33.5 40.5c2 1.8 5 1.8 7 0"
+                        stroke="#131C3F"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                      />
+                    </svg></div>
+                    </div>
+                  </div>
+                  <h3>Teacher</h3>
+                  <p>
+                    Protected video courses, AI-generated lesson drafts &amp;
+                    custom exams.
+                  </p>
+                </div>
+
+                <div class="u-card hoverable role-preview-card">
+                  <div class="char-portrait-md navy">
+                    <div class="char-img-slot">
+                      <img src="./assets/characters/portal_admin.png" alt="Admin" />
+                      <div class="char-svg-fallback"><svg
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Suit Shoulders -->
+                      <path
+                        d="M14 74c2-15 10-22 23-22s21 7 23 22"
+                        fill="#131C3F"
+                      />
+                      <path d="M31 52l6 12 6-12" fill="#FFFFFF" />
+                      <path d="M35.5 55l1.5 9 1.5-9z" fill="#EAB64A" />
+                      <!-- Neck & Head -->
+                      <rect
+                        x="32"
+                        y="44"
+                        width="10"
+                        height="9"
+                        rx="4"
+                        fill="#EAB896"
+                      />
+                      <circle cx="37" cy="33" r="13" fill="#F5CBB0" />
+                      <path
+                        d="M24 30c0-7.5 5.8-13 13-13s13 5.5 13 13c-3.5-3.8-8-5-13-5s-9.5 1.2-13 5z"
+                        fill="#131C3F"
+                      />
+                      <!-- Headset / Support + Eyes -->
+                      <path
+                        d="M23 33a14 14 0 0 1 28 0"
+                        stroke="#1230CE"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                      <rect
+                        x="21"
+                        y="31"
+                        width="3.5"
+                        height="7"
+                        rx="1.5"
+                        fill="#1230CE"
+                      />
+                      <rect
+                        x="49.5"
+                        y="31"
+                        width="3.5"
+                        height="7"
+                        rx="1.5"
+                        fill="#1230CE"
+                      />
+                      <circle cx="32.5" cy="34" r="1.6" fill="#131C3F" />
+                      <circle cx="41.5" cy="34" r="1.6" fill="#131C3F" />
+                      <path
+                        d="M34 39.5c1.8 1.5 4.2 1.5 6 0"
+                        stroke="#131C3F"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                      />
+                      <!-- Gold Shield Badge -->
+                      <path
+                        d="M62 46l10 4v7c0 6-4.2 10.2-10 12-5.8-1.8-10-6-10-12v-7l10-4z"
+                        fill="#1230CE"
+                        stroke="#FFFFFF"
+                        stroke-width="1.8"
+                      />
+                      <path
+                        d="M58 57.5l2.8 2.8 5.2-5.3"
+                        stroke="#EAB64A"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg></div>
+                    </div>
+                  </div>
+                  <h3>Admin</h3>
+                  <p>
+                    Hire teachers, solve support tickets, track revenue &amp;
+                    manage settings.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 6: OVERVIEW PART 2 — STUDENT PORTAL (1 PER SLIDE) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Overview — Student Portal"
+            data-slide-tag="03 · Platform Overview"
+          >
+            <header class="slide-header">
+              <span class="section-pill"
+                ><span class="dot"></span>03 · Platform Overview · 01 / 04</span
+              >
+              <h2 class="slide-title">Student Portal</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body centered">
+              <div class="portal-single-grid">
+                <div class="u-card portal-char-card">
+                  <div class="portal-pose-frame">
+                    <div class="char-img-slot">
+                      <img src="./assets/characters/portal_student.png" alt="Student Character Pose" />
+                      <div class="char-svg-fallback"><svg
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Shoulders / Hoodie -->
+                      <path
+                        d="M16 74c2-15 11-22 24-22s22 7 24 22"
+                        fill="#1230CE"
+                      />
+                      <path d="M33 52l7 9 7-9" fill="#FFFFFF" opacity="0.9" />
+                      <!-- Neck -->
+                      <rect
+                        x="35"
+                        y="44"
+                        width="10"
+                        height="9"
+                        rx="4"
+                        fill="#F3C4A4"
+                      />
+                      <!-- Head -->
+                      <circle cx="40" cy="34" r="14" fill="#F7D0B5" />
+                      <!-- Hair / Graduation Cap -->
+                      <path d="M19 22l21-9 21 9-21 9-21-9z" fill="#131C3F" />
+                      <path
+                        d="M29 25v6c0 3 5 5 11 5s11-2 11-5v-6"
+                        fill="#131C3F"
+                      />
+                      <line
+                        x1="59"
+                        y1="22"
+                        x2="59"
+                        y2="33"
+                        stroke="#EAB64A"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                      />
+                      <circle cx="59" cy="35" r="2.6" fill="#EAB64A" />
+                      <!-- Friendly Eyes & Smile -->
+                      <circle cx="35" cy="35" r="1.7" fill="#131C3F" />
+                      <circle cx="45" cy="35" r="1.7" fill="#131C3F" />
+                      <path
+                        d="M36 40.5c2 2 6 2 8 0"
+                        stroke="#131C3F"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                      <!-- Small Book Badge -->
+                      <rect
+                        x="27"
+                        y="61"
+                        width="26"
+                        height="10"
+                        rx="2.5"
+                        fill="#EAB64A"
+                      />
+                      <line
+                        x1="40"
+                        y1="61"
+                        x2="40"
+                        y2="71"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                    </svg></div>
+                    </div>
+                  </div>
+                  <h3>Student Portal</h3>
+                  <span class="portal-role-badge">Active Learning &amp; Rewards</span>
+                </div>
+
+                <div class="u-card portal-features-card">
+                  <div class="portal-features-title">Key Student Features</div>
+                  <ul class="portal-list-spacious" style="--bullet: var(--blue)">
+                    <li>
+                      <strong>Pick Your Teacher:</strong> Choose from multiple
+                      teachers for each school subject.
+                    </li>
+                    <li>
+                      <strong>AI Summaries &amp; Flashcards:</strong> Every
+                      lesson includes an AI summary plus flashcards for fun and
+                      easy learning.
+                    </li>
+                    <li>
+                      <strong>Focused Video Learning:</strong> Quick quiz before
+                      each lesson on the last class, plus fast questions inside
+                      the video.
+                    </li>
+                    <li>
+                      <strong>Learn from Mistakes:</strong> Wrong answers in
+                      quizzes, assignments, or monthly exams return for retry
+                      until solved right.
+                    </li>
+                    <li>
+                      <strong>Points &amp; Discounts:</strong> Earn points on
+                      every activity and use them as discounts on future
+                      courses.
+                    </li>
+                    <li>
+                      <strong>AI Chatbot:</strong> Ready anytime to explain hard
+                      problems and answer questions.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 7: OVERVIEW PART 3 — PARENT PORTAL (1 PER SLIDE) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Overview — Parent Portal"
+            data-slide-tag="03 · Platform Overview"
+          >
+            <header class="slide-header">
+              <span class="section-pill"
+                ><span class="dot"></span>03 · Platform Overview · 02 / 04</span
+              >
+              <h2 class="slide-title">Parent Portal</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body centered">
+              <div class="portal-single-grid">
+                <div class="u-card portal-char-card">
+                  <div class="portal-pose-frame">
+                    <div class="char-img-slot">
+                      <img src="./assets/characters/portal_parent.png" alt="Parent Character Pose" />
+                      <div class="char-svg-fallback"><svg
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Adult Shoulders -->
+                      <path
+                        d="M10 74c2-14 10-20 21-20s19 6 21 20"
+                        fill="#131C3F"
+                      />
+                      <path d="M27 54l4 8 4-8" fill="#EAB64A" />
+                      <!-- Adult Head -->
+                      <rect
+                        x="27"
+                        y="45"
+                        width="8"
+                        height="8"
+                        rx="3"
+                        fill="#EAB896"
+                      />
+                      <circle cx="31" cy="34" r="13" fill="#F5CBB0" />
+                      <path
+                        d="M18 32c0-8 6-13 13-13s13 5 13 13c-3-4-8-5-13-5s-10 1-13 5z"
+                        fill="#131C3F"
+                      />
+                      <!-- Glasses -->
+                      <rect
+                        x="23"
+                        y="32"
+                        width="6.5"
+                        height="4.5"
+                        rx="2"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="32.5"
+                        y="32"
+                        width="6.5"
+                        height="4.5"
+                        rx="2"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                      <line
+                        x1="29.5"
+                        y1="34"
+                        x2="32.5"
+                        y2="34"
+                        stroke="#131C3F"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M28 40.5c1.8 1.6 4.2 1.6 6 0"
+                        stroke="#131C3F"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                      />
+                      <!-- Child beside Parent -->
+                      <path
+                        d="M44 74c1-10 6-14 13-14s12 4 13 14"
+                        fill="#1230CE"
+                      />
+                      <circle cx="57" cy="48" r="9.5" fill="#F7D0B5" />
+                      <path
+                        d="M48 46c1-6 4.5-8.5 9-8.5s8 2.5 9 8.5c-2.5-2.5-5.5-3.2-9-3.2s-6.5.7-9 3.2z"
+                        fill="#131C3F"
+                      />
+                      <circle cx="54" cy="48.5" r="1.3" fill="#131C3F" />
+                      <circle cx="60" cy="48.5" r="1.3" fill="#131C3F" />
+                      <path
+                        d="M55 52c1.2 1.2 2.8 1.2 4 0"
+                        stroke="#131C3F"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                      />
+                    </svg></div>
+                    </div>
+                  </div>
+                  <h3>Parent Portal</h3>
+                  <span class="portal-role-badge gold">Monitoring &amp; Support</span>
+                </div>
+
+                <div class="u-card portal-features-card">
+                  <div class="portal-features-title">Key Parent Features</div>
+                  <ul class="portal-list-spacious" style="--bullet: var(--gold)">
+                    <li>
+                      <strong>Multiple Children:</strong> Add more than one
+                      child and follow each child separately.
+                    </li>
+                    <li>
+                      <strong>Grades &amp; Mistake Tracking:</strong> View
+                      subject grades and how many times a child got a question
+                      wrong.
+                    </li>
+                    <li>
+                      <strong>AI Focus Notes:</strong> Clear AI notes showing
+                      weak points and what the child should review.
+                    </li>
+                    <li>
+                      <strong>Wallet &amp; Direct Enrollment:</strong> Top up
+                      the child's wallet and enroll younger kids directly from
+                      the parent account.
+                    </li>
+                    <li>
+                      <strong>Full Printable Report:</strong> Export and print a
+                      complete report covering the child's full status.
+                    </li>
+                    <li>
+                      <strong>Parent AI Chatbot:</strong> Always available to
+                      answer parent questions and offer guidance.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 8: OVERVIEW PART 4 — TEACHER PORTAL (1 PER SLIDE) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Overview — Teacher Portal"
+            data-slide-tag="03 · Platform Overview"
+          >
+            <header class="slide-header">
+              <span class="section-pill"
+                ><span class="dot"></span>03 · Platform Overview · 03 / 04</span
+              >
+              <h2 class="slide-title">Teacher Portal</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body centered">
+              <div class="portal-single-grid">
+                <div class="u-card portal-char-card">
+                  <div class="portal-pose-frame">
+                    <div class="char-img-slot">
+                      <img src="./assets/characters/portal_teacher.png" alt="Teacher Character Pose" />
+                      <div class="char-svg-fallback"><svg
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Mini Board Behind -->
+                      <rect
+                        x="52"
+                        y="14"
+                        width="22"
+                        height="17"
+                        rx="3"
+                        fill="#FFFFFF"
+                        stroke="#131C3F"
+                        stroke-width="2"
+                      />
+                      <line
+                        x1="56"
+                        y1="20"
+                        x2="69"
+                        y2="20"
+                        stroke="#1230CE"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <line
+                        x1="56"
+                        y1="25"
+                        x2="65"
+                        y2="25"
+                        stroke="#EAB64A"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <!-- Blazer / Shoulders -->
+                      <path
+                        d="M13 74c2-15 11-22 24-22s22 7 24 22"
+                        fill="#131C3F"
+                      />
+                      <path d="M31 52l6 13 6-13" fill="#FFFFFF" />
+                      <path d="M35 55l2 10 2-10z" fill="#1230CE" />
+                      <!-- Neck & Head -->
+                      <rect
+                        x="32"
+                        y="44"
+                        width="10"
+                        height="9"
+                        rx="4"
+                        fill="#EAB896"
+                      />
+                      <circle cx="37" cy="33" r="13.5" fill="#F6CCB1" />
+                      <path
+                        d="M23.5 31c0-8.5 6-14 13.5-14s13.5 5.5 13.5 14c-3-4-8-5.5-13.5-5.5S26.5 27 23.5 31z"
+                        fill="#131C3F"
+                      />
+                      <!-- Glasses & Smile -->
+                      <circle
+                        cx="32.5"
+                        cy="34"
+                        r="3.4"
+                        stroke="#1230CE"
+                        stroke-width="1.6"
+                        fill="#FFFFFF"
+                        fill-opacity="0.35"
+                      />
+                      <circle
+                        cx="41.5"
+                        cy="34"
+                        r="3.4"
+                        stroke="#1230CE"
+                        stroke-width="1.6"
+                        fill="#FFFFFF"
+                        fill-opacity="0.35"
+                      />
+                      <line
+                        x1="35.9"
+                        y1="34"
+                        x2="38.1"
+                        y2="34"
+                        stroke="#1230CE"
+                        stroke-width="1.6"
+                      />
+                      <path
+                        d="M33.5 40.5c2 1.8 5 1.8 7 0"
+                        stroke="#131C3F"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                      />
+                    </svg></div>
+                    </div>
+                  </div>
+                  <h3>Teacher Portal</h3>
+                  <span class="portal-role-badge">Content Creation &amp; Protection</span>
+                </div>
+
+                <div class="u-card portal-features-card">
+                  <div class="portal-features-title">Key Teacher Features</div>
+                  <ul class="portal-list-spacious" style="--bullet: var(--blue)">
+                    <li>
+                      <strong>Courses &amp; Study Assets:</strong> Build
+                      organized courses with lessons, PDFs, and supporting
+                      files.
+                    </li>
+                    <li>
+                      <strong>Strong Video Protection:</strong> Multi-layer
+                      video security stops leaks and protects teacher rights.
+                    </li>
+                    <li>
+                      <strong>AI Drafts + Teacher Approval:</strong> On upload,
+                      AI generates summaries, flashcards, access &amp; in-video
+                      quizzes for teacher review and edit.
+                    </li>
+                    <li>
+                      <strong>Custom Questions &amp; Exams:</strong> Add extra
+                      questions, assignments, or monthly exams anytime.
+                    </li>
+                    <li>
+                      <strong>Teacher AI Chatbot:</strong> Helps teachers come
+                      up with new question and exam ideas fast.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 9: OVERVIEW PART 5 — ADMIN PANEL (1 PER SLIDE) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Overview — Admin Panel"
+            data-slide-tag="03 · Platform Overview"
+          >
+            <header class="slide-header">
+              <span class="section-pill"
+                ><span class="dot"></span>03 · Platform Overview · 04 / 04</span
+              >
+              <h2 class="slide-title">Admin Panel</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body centered">
+              <div class="portal-single-grid">
+                <div class="u-card portal-char-card">
+                  <div class="portal-pose-frame">
+                    <div class="char-img-slot">
+                      <img src="./assets/characters/portal_admin.png" alt="Admin Character Pose" />
+                      <div class="char-svg-fallback"><svg
+                      viewBox="0 0 80 80"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <!-- Suit Shoulders -->
+                      <path
+                        d="M14 74c2-15 10-22 23-22s21 7 23 22"
+                        fill="#131C3F"
+                      />
+                      <path d="M31 52l6 12 6-12" fill="#FFFFFF" />
+                      <path d="M35.5 55l1.5 9 1.5-9z" fill="#EAB64A" />
+                      <!-- Neck & Head -->
+                      <rect
+                        x="32"
+                        y="44"
+                        width="10"
+                        height="9"
+                        rx="4"
+                        fill="#EAB896"
+                      />
+                      <circle cx="37" cy="33" r="13" fill="#F5CBB0" />
+                      <path
+                        d="M24 30c0-7.5 5.8-13 13-13s13 5.5 13 13c-3.5-3.8-8-5-13-5s-9.5 1.2-13 5z"
+                        fill="#131C3F"
+                      />
+                      <!-- Headset / Support + Eyes -->
+                      <path
+                        d="M23 33a14 14 0 0 1 28 0"
+                        stroke="#1230CE"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                      <rect
+                        x="21"
+                        y="31"
+                        width="3.5"
+                        height="7"
+                        rx="1.5"
+                        fill="#1230CE"
+                      />
+                      <rect
+                        x="49.5"
+                        y="31"
+                        width="3.5"
+                        height="7"
+                        rx="1.5"
+                        fill="#1230CE"
+                      />
+                      <circle cx="32.5" cy="34" r="1.6" fill="#131C3F" />
+                      <circle cx="41.5" cy="34" r="1.6" fill="#131C3F" />
+                      <path
+                        d="M34 39.5c1.8 1.5 4.2 1.5 6 0"
+                        stroke="#131C3F"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                      />
+                      <!-- Gold Shield Badge -->
+                      <path
+                        d="M62 46l10 4v7c0 6-4.2 10.2-10 12-5.8-1.8-10-6-10-12v-7l10-4z"
+                        fill="#1230CE"
+                        stroke="#FFFFFF"
+                        stroke-width="1.8"
+                      />
+                      <path
+                        d="M58 57.5l2.8 2.8 5.2-5.3"
+                        stroke="#EAB64A"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg></div>
+                    </div>
+                  </div>
+                  <h3>Admin Panel</h3>
+                  <span class="portal-role-badge navy">Management &amp; Control</span>
+                </div>
+
+                <div class="u-card portal-features-card">
+                  <div class="portal-features-title">Key Admin Features</div>
+                  <ul class="portal-list-spacious" style="--bullet: var(--navy)">
+                    <li>
+                      <strong>Teacher Hiring &amp; Subjects:</strong> Interview
+                      applicants, accept teachers, and assign which subjects
+                      they can teach.
+                    </li>
+                    <li>
+                      <strong>Support Ticket System:</strong> Handle and solve
+                      issues sent by students, parents, or teachers.
+                    </li>
+                    <li>
+                      <strong>Income &amp; Earnings Tracking:</strong> Monitor
+                      total platform revenue and each teacher's earnings.
+                    </li>
+                    <li>
+                      <strong>Academic System Settings:</strong> Set the active
+                      term and manage points value, tracks, and subjects.
+                    </li>
+                    <li>
+                      <strong>Account &amp; Content Moderation:</strong> Manage
+                      user accounts, review feedback, and keep platform quality
+                      high.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 8: PLANNING — TASK SHEET FIRST, THEN GANTT CHART ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Planning — Task Sheet & Gantt"
+            data-slide-tag="04 · Project Planning"
+          >
+            <header class="slide-header compact">
+              <span class="section-pill"
+                ><span class="dot"></span>04 · Project Planning (MS
+                Project)</span
+              >
+              <h2 class="slide-title">Task Sheet &amp; Gantt Chart</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body">
+              <div class="diagram-top-tabs">
+                <div class="tab-group" data-switcher="stage-planning">
+                  <button
+                    class="tab-btn active"
+                    data-src="./assets/diagrams/Task_Sheet_MS_Project.png"
+                    data-title="MS Project — Task Sheet"
+                  >
+                    Task Sheet
+                  </button>
+                  <button
+                    class="tab-btn"
+                    data-src="./assets/diagrams/Gantt_Chart_System_Tasks.png"
+                    data-title="MS Project — Gantt Chart"
+                  >
+                    Gantt Chart
+                  </button>
+                </div>
+                <button class="zoom-hint-btn" data-zoom-target="stage-planning">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  Zoom / Inspect
+                </button>
+              </div>
+
+              <div class="diagram-stage" id="stage-planning">
+                <img
+                  src="./assets/diagrams/Task_Sheet_MS_Project.png"
+                  alt="MS Project Task Sheet"
+                  data-title="MS Project — Task Sheet"
+                />
+                <div class="diagram-fallback">
+                  <h4>Place MS Project Image Here</h4>
+                  <code>./assets/diagrams/Task_Sheet_MS_Project.png</code>
+                  <p>Drop your exported PNG into the path above and refresh.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 9: PLANNING — NETWORK DIAGRAM (AON) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Planning — Network Diagram"
+            data-slide-tag="04 · Project Planning"
+          >
+            <header class="slide-header compact">
+              <span class="section-pill"
+                ><span class="dot"></span>04 · Project Planning (MS
+                Project)</span
+              >
+              <h2 class="slide-title">Network Diagram (AON)</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body">
+              <div class="diagram-top-tabs">
+                <div class="tab-group">
+                  <button class="tab-btn active">
+                    Activity-on-Node Network Diagram
+                  </button>
+                </div>
+                <button class="zoom-hint-btn" data-zoom-target="stage-network">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  Zoom / Inspect
+                </button>
+              </div>
+
+              <div class="diagram-stage" id="stage-network">
+                <img
+                  src="./assets/diagrams/Network_Diagram_AON.svg"
+                  alt="Network Diagram AON"
+                  data-title="MS Project — Network Diagram (AON)"
+                />
+                <div class="diagram-fallback">
+                  <h4>Place Network Diagram Here</h4>
+                  <code>./assets/diagrams/Network_Diagram_AON.svg</code>
+                  <p>Drop your exported SVG/PNG into the path above.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 10: ANALYSIS — USE CASE DIAGRAMS ==================== -->
+          <section
+            class="slide"
+            data-slide-title="UML — Use Case Diagrams"
+            data-slide-tag="05 · System Analysis"
+          >
+            <header class="slide-header compact">
+              <span class="section-pill"
+                ><span class="dot"></span>05 · System Analysis (UML)</span
+              >
+              <h2 class="slide-title">Use Case Diagrams</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body">
+              <div class="diagram-top-tabs">
+                <div class="tab-group" data-switcher="stage-usecase">
+                  <button
+                    class="tab-btn active"
+                    data-src="./assets/diagrams/Use_Case_1_Student_and_Parent_Subsystem.png"
+                    data-title="Use Case 1 — Student &amp; Parent Subsystem"
+                  >
+                    1. Student &amp; Parent Subsystem
+                  </button>
+                  <button
+                    class="tab-btn"
+                    data-src="./assets/diagrams/Use_Case_2_Teacher_and_Admin_Subsystem.png"
+                    data-title="Use Case 2 — Teacher &amp; Admin Subsystem"
+                  >
+                    2. Teacher &amp; Admin Subsystem
+                  </button>
+                </div>
+                <button class="zoom-hint-btn" data-zoom-target="stage-usecase">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  Zoom / Inspect
+                </button>
+              </div>
+
+              <div class="diagram-stage" id="stage-usecase">
+                <img
+                  src="./assets/diagrams/Use_Case_1_Student_and_Parent_Subsystem.png"
+                  alt="Use Case Diagram"
+                  data-title="Use Case 1 — Student &amp; Parent Subsystem"
+                />
+                <div class="diagram-fallback">
+                  <h4>Place Use Case Diagram Here</h4>
+                  <code
+                    >./assets/diagrams/Use_Case_1_Student_and_Parent_Subsystem.png</code
+                  >
+                  <p>Switch between both subsystems using the tabs above.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 11: ANALYSIS — SEQUENCE DIAGRAMS (ORDERED 01-08: STUDENT -> PARENT -> TEACHER -> ADMIN) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="UML — Sequence Diagrams"
+            data-slide-tag="05 · System Analysis"
+          >
+            <header class="slide-header compact">
+              <span class="section-pill"
+                ><span class="dot"></span>05 · System Analysis (UML)</span
+              >
+              <h2 class="slide-title">Sequence Diagrams</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body">
+              <div class="gallery-split">
+                <div
+                  class="gallery-sidebar"
+                  data-gallery="stage-seq"
+                  data-title-target="seq-active-title"
+                >
+                  <!-- Student / Auth (01 - 04) -->
+                  <button
+                    class="gallery-item active"
+                    data-src="./assets/diagrams/Sequence_Diagram_1_User_Registration_and_Login.png"
+                    data-title="01 · User Registration &amp; Login"
+                  >
+                    <span class="g-idx">01</span
+                    ><span class="g-label">User Registration &amp; Login</span>
+                  </button>
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Sequence_Diagram_7_Browse_and_Access_Course.png"
+                    data-title="02 · Browse &amp; Access Course"
+                  >
+                    <span class="g-idx">02</span
+                    ><span class="g-label">Browse &amp; Access Course</span>
+                  </button>
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Sequence_Diagram_8_Student_Enrolls_in_Course.png"
+                    data-title="03 · Student Enrolls in Course"
+                  >
+                    <span class="g-idx">03</span
+                    ><span class="g-label">Student Enrolls in Course</span>
+                  </button>
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Sequence_Diagram_2_Student_Studies_a_Lesson.png"
+                    data-title="04 · Student Studies a Lesson"
+                  >
+                    <span class="g-idx">04</span
+                    ><span class="g-label">Student Studies a Lesson</span>
+                  </button>
+                  <!-- Parent (05) -->
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Sequence_Diagram_5_Parent_Links_Student_and_Views_Progress.png"
+                    data-title="05 · Parent Links &amp; Views Progress"
+                  >
+                    <span class="g-idx">05</span
+                    ><span class="g-label"
+                      >Parent Links &amp; Views Progress</span
+                    >
+                  </button>
+                  <!-- Teacher (06) -->
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Sequence_Diagram_6_Teacher_Creates_Lesson_Using_AI.png"
+                    data-title="06 · Teacher Creates Lesson (AI)"
+                  >
+                    <span class="g-idx">06</span
+                    ><span class="g-label">Teacher Creates Lesson (AI)</span>
+                  </button>
+                  <!-- Admin (07 - 08) -->
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Sequence_Diagram_4_Admin_Creates_Teacher_Account.png"
+                    data-title="07 · Admin Creates Teacher"
+                  >
+                    <span class="g-idx">07</span
+                    ><span class="g-label">Admin Creates Teacher</span>
+                  </button>
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Sequence_Diagram_3_Admin_Manages_Support_Tickets.png"
+                    data-title="08 · Admin Support Tickets"
+                  >
+                    <span class="g-idx">08</span
+                    ><span class="g-label">Admin Support Tickets</span>
+                  </button>
+                </div>
+
+                <div class="gallery-main">
+                  <div class="gallery-caption-bar">
+                    <span class="gallery-current-title" id="seq-active-title"
+                      >01 · User Registration &amp; Login</span
+                    >
+                    <button class="zoom-hint-btn" data-zoom-target="stage-seq">
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                      >
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        <line x1="11" y1="8" x2="11" y2="14" />
+                        <line x1="8" y1="11" x2="14" y2="11" />
+                      </svg>
+                      Zoom / Inspect
+                    </button>
+                  </div>
+                  <div class="diagram-stage" id="stage-seq">
+                    <img
+                      src="./assets/diagrams/Sequence_Diagram_1_User_Registration_and_Login.png"
+                      alt="Sequence Diagram"
+                      data-title="01 · User Registration &amp; Login"
+                    />
+                    <div class="diagram-fallback">
+                      <h4>Sequence Diagram Preview</h4>
+                      <code
+                        >./assets/diagrams/Sequence_Diagram_1_User_Registration_and_Login.png</code
+                      >
+                      <p>
+                        Select any sequence diagram from the list on the left.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 12: ANALYSIS — ACTIVITY DIAGRAMS (ORDERED 01-10: STUDENT -> PARENT -> TEACHER -> ADMIN) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="UML — Activity Diagrams"
+            data-slide-tag="05 · System Analysis"
+          >
+            <header class="slide-header compact">
+              <span class="section-pill"
+                ><span class="dot"></span>05 · System Analysis (UML)</span
+              >
+              <h2 class="slide-title">Activity Diagrams</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body">
+              <div class="gallery-split">
+                <div
+                  class="gallery-sidebar"
+                  data-gallery="stage-act"
+                  data-title-target="act-active-title"
+                >
+                  <!-- Auth & Student (01 - 05) -->
+                  <button
+                    class="gallery-item active"
+                    data-src="./assets/diagrams/Activity_Diagram_01_User_Registration_and_Teacher_Application_Review.png"
+                    data-title="01 · Registration &amp; Teacher Review"
+                  >
+                    <span class="g-idx">01</span
+                    ><span class="g-label"
+                      >Registration &amp; Teacher Review</span
+                    >
+                  </button>
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Activity_Diagram_02_User_Login_Dashboard_Access_and_Logout.png"
+                    data-title="02 · Login &amp; Dashboard Access"
+                  >
+                    <span class="g-idx">02</span
+                    ><span class="g-label">Login &amp; Dashboard Access</span>
+                  </button>
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Activity_Diagram_04_Student_Enrolls_in_Course.png"
+                    data-title="03 · Student Enrolls in Course"
+                  >
+                    <span class="g-idx">03</span
+                    ><span class="g-label">Student Enrolls in Course</span>
+                  </button>
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Activity_Diagram_05_Student_Studies_a_Lesson.png"
+                    data-title="04 · Student Studies a Lesson"
+                  >
+                    <span class="g-idx">04</span
+                    ><span class="g-label">Student Studies a Lesson</span>
+                  </button>
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Activity_Diagram_06_Points_Leaderboard_and_Wallet_Redemption.png"
+                    data-title="05 · Points, Leaderboard &amp; Wallet"
+                  >
+                    <span class="g-idx">05</span
+                    ><span class="g-label"
+                      >Points, Leaderboard &amp; Wallet</span
+                    >
+                  </button>
+                  <!-- Parent (06 - 07) -->
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Activity_Diagram_03_Parent_Links_Student_Account.png"
+                    data-title="06 · Parent Links Student"
+                  >
+                    <span class="g-idx">06</span
+                    ><span class="g-label">Parent Links Student</span>
+                  </button>
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Activity_Diagram_10_Parent_Views_Linked_Student_Progress.png"
+                    data-title="07 · Parent Views Progress"
+                  >
+                    <span class="g-idx">07</span
+                    ><span class="g-label">Parent Views Progress</span>
+                  </button>
+                  <!-- Teacher (08 - 09) -->
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Activity_Diagram_08_Teacher_Creates_Lesson_Using_AI.png"
+                    data-title="08 · Teacher Creates Lesson (AI)"
+                  >
+                    <span class="g-idx">08</span
+                    ><span class="g-label">Teacher Creates Lesson (AI)</span>
+                  </button>
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Activity_Diagram_09_Teacher_Revenue_Calculation_and_Payout.png"
+                    data-title="09 · Teacher Revenue &amp; Payout"
+                  >
+                    <span class="g-idx">09</span
+                    ><span class="g-label">Teacher Revenue &amp; Payout</span>
+                  </button>
+                  <!-- Admin (10) -->
+                  <button
+                    class="gallery-item"
+                    data-src="./assets/diagrams/Activity_Diagram_07_Admin_Manages_Support_Tickets_and_Course_Change.png"
+                    data-title="10 · Admin Tickets &amp; Courses"
+                  >
+                    <span class="g-idx">10</span
+                    ><span class="g-label">Admin Tickets &amp; Courses</span>
+                  </button>
+                </div>
+
+                <div class="gallery-main">
+                  <div class="gallery-caption-bar">
+                    <span class="gallery-current-title" id="act-active-title"
+                      >01 · Registration &amp; Teacher Review</span
+                    >
+                    <button class="zoom-hint-btn" data-zoom-target="stage-act">
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                      >
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        <line x1="11" y1="8" x2="11" y2="14" />
+                        <line x1="8" y1="11" x2="14" y2="11" />
+                      </svg>
+                      Zoom / Inspect
+                    </button>
+                  </div>
+                  <div class="diagram-stage" id="stage-act">
+                    <img
+                      src="./assets/diagrams/Activity_Diagram_01_User_Registration_and_Teacher_Application_Review.png"
+                      alt="Activity Diagram"
+                      data-title="01 · Registration &amp; Teacher Review"
+                    />
+                    <div class="diagram-fallback">
+                      <h4>Activity Diagram Preview</h4>
+                      <code
+                        >./assets/diagrams/Activity_Diagram_01_User_Registration_and_Teacher_Application_Review.png</code
+                      >
+                      <p>
+                        Select any activity diagram from the list on the left.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 13: ANALYSIS — WORKFLOW DIAGRAMS (5 IMAGES INSIDE DIAGRAMS SECTION) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="UML — Workflow Diagrams (5)"
+            data-slide-tag="05 · System Analysis"
+          >
+            <header class="slide-header compact">
+              <span class="section-pill"
+                ><span class="dot"></span>05 · System Analysis (UML)</span
+              >
+              <h2 class="slide-title">Workflow Diagrams</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body">
+              <div class="diagram-top-tabs">
+                <div class="tab-group" data-switcher="stage-workflow">
+                  <button
+                    class="tab-btn active"
+                    data-src="./assets/diagrams/Workflow_1.png"
+                    data-title="Workflow Diagram 1"
+                  >
+                    Workflow 1
+                  </button>
+                  <button
+                    class="tab-btn"
+                    data-src="./assets/diagrams/Workflow_2.png"
+                    data-title="Workflow Diagram 2"
+                  >
+                    Workflow 2
+                  </button>
+                  <button
+                    class="tab-btn"
+                    data-src="./assets/diagrams/Workflow_3.png"
+                    data-title="Workflow Diagram 3"
+                  >
+                    Workflow 3
+                  </button>
+                  <button
+                    class="tab-btn"
+                    data-src="./assets/diagrams/Workflow_4.png"
+                    data-title="Workflow Diagram 4"
+                  >
+                    Workflow 4
+                  </button>
+                  <button
+                    class="tab-btn"
+                    data-src="./assets/diagrams/Workflow_5.png"
+                    data-title="Workflow Diagram 5"
+                  >
+                    Workflow 5
+                  </button>
+                </div>
+                <button class="zoom-hint-btn" data-zoom-target="stage-workflow">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  Zoom / Inspect
+                </button>
+              </div>
+
+              <div class="diagram-stage" id="stage-workflow">
+                <img
+                  src="./assets/diagrams/Workflow_1.png"
+                  alt="Workflow Diagram"
+                  data-title="Workflow Diagram 1"
+                />
+                <div class="diagram-fallback">
+                  <h4>Place Workflow Diagrams Here</h4>
+                  <code>./assets/diagrams/Workflow_1.png</code>
+                  <p>
+                    Place <strong>Workflow_1.png</strong> to
+                    <strong>Workflow_5.png</strong> inside
+                    <strong>assets/diagrams/</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 14: ANALYSIS — CLASS DIAGRAM ==================== -->
+          <section
+            class="slide"
+            data-slide-title="UML — Class Diagram"
+            data-slide-tag="05 · System Analysis"
+          >
+            <header class="slide-header compact">
+              <span class="section-pill"
+                ><span class="dot"></span>05 · System Analysis (UML)</span
+              >
+              <h2 class="slide-title">Domain Class Diagram</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body">
+              <div class="diagram-top-tabs">
+                <div class="tab-group">
+                  <button class="tab-btn active">
+                    3lam System Domain Model
+                  </button>
+                </div>
+                <button class="zoom-hint-btn" data-zoom-target="stage-class">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  Zoom / Inspect
+                </button>
+              </div>
+
+              <div class="diagram-stage" id="stage-class">
+                <img
+                  src="./assets/diagrams/Class_Diagram_3lam_System_Domain.png"
+                  alt="Class Diagram"
+                  data-title="Domain Class Diagram — 3lam System"
+                />
+                <div class="diagram-fallback">
+                  <h4>Place Class Diagram Here</h4>
+                  <code
+                    >./assets/diagrams/Class_Diagram_3lam_System_Domain.png</code
+                  >
+                  <p>
+                    Click diagram anytime to zoom &amp; pan during presentation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 15: DATABASE — EERD & PHYSICAL ERD ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Database — EERD & 14-Table ERD"
+            data-slide-tag="05 · Database Modeling"
+          >
+            <header class="slide-header compact">
+              <span class="section-pill"
+                ><span class="dot"></span>05 · Database Modeling</span
+              >
+              <h2 class="slide-title">
+                EERD &amp; Physical 14-Table Relational Schema
+              </h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body">
+              <div class="diagram-top-tabs">
+                <div class="tab-group" data-switcher="stage-db">
+                  <button
+                    class="tab-btn active"
+                    data-src="./assets/diagrams/EERD_Diagram_Enhanced_Entity_Relationship.png"
+                    data-title="Conceptual EERD Diagram"
+                  >
+                    Conceptual EERD
+                  </button>
+                  <button
+                    class="tab-btn"
+                    data-src="./assets/diagrams/ERD_Diagram_Physical_14_Table_Relational_Schema.png"
+                    data-title="Physical 14-Table Relational Schema"
+                  >
+                    Physical 14-Table Schema
+                  </button>
+                </div>
+                <button class="zoom-hint-btn" data-zoom-target="stage-db">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  Zoom / Inspect
+                </button>
+              </div>
+
+              <div class="diagram-stage" id="stage-db">
+                <img
+                  src="./assets/diagrams/EERD_Diagram_Enhanced_Entity_Relationship.png"
+                  alt="EERD Diagram"
+                  data-title="Conceptual EERD Diagram"
+                />
+                <div class="diagram-fallback">
+                  <h4>Place Database Diagram Here</h4>
+                  <code
+                    >./assets/diagrams/EERD_Diagram_Enhanced_Entity_Relationship.png</code
+                  >
+                  <p>
+                    Switch above between Conceptual EERD and Physical 14-Table
+                    Schema.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 16: RELATED WORK ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Related Work"
+            data-slide-tag="06 · Related Work"
+          >
+            <header class="slide-header">
+              <span class="section-pill"
+                ><span class="dot"></span>06 · Related Work</span
+              >
+              <h2 class="slide-title">Comparing K-12 Platforms</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body centered">
+              <div class="grid-4col">
+                <div class="u-card able rw-card">
+                  <div class="rw-header">
+                    <div>
+                      <h3>Nagwa Classes</h3>
+                      <div class="rw-type">Egypt K-12 Tutoring</div>
+                    </div>
+                  </div>
+                  <ul class="rw-list">
+                    <li>
+                      <span>Egyptian K-12 Tracks</span
+                      ><span class="st-pill st-yes">✓</span>
+                    </li>
+                    <li>
+                      <span>In-Video Focus Quizzes</span
+                      ><span class="st-pill st-no">✗</span>
+                    </li>
+                    <li>
+                      <span>AI Summary &amp; Cards</span
+                      ><span class="st-pill st-no">✗</span>
+                    </li>
+                    <li>
+                      <span>Teacher AI Approval</span
+                      ><span class="st-pill st-no">✗</span>
+                    </li>
+                    <li>
+                      <span>Parent AI Portal</span
+                      ><span class="st-pill st-no">✗</span>
+                    </li>
+                    <li>
+                      <span>Points to Discounts</span
+                      ><span class="st-pill st-no">✗</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="u-card able rw-card">
+                  <div class="rw-header">
+                    <div>
+                      <h3>Abwaab (أبواب)</h3>
+                      <div class="rw-type">MENA K-12 Exam Prep</div>
+                    </div>
+                  </div>
+                  <ul class="rw-list">
+                    <li>
+                      <span>Egyptian K-12 Tracks</span
+                      ><span class="st-pill st-yes">✓</span>
+                    </li>
+                    <li>
+                      <span>In-Video Focus Quizzes</span
+                      ><span class="st-pill st-no">✗</span>
+                    </li>
+                    <li>
+                      <span>AI Summary &amp; Cards</span
+                      ><span class="st-pill st-part">Partial</span>
+                    </li>
+                    <li>
+                      <span>Teacher AI Approval</span
+                      ><span class="st-pill st-no">✗</span>
+                    </li>
+                    <li>
+                      <span>Parent AI Portal</span
+                      ><span class="st-pill st-part">Partial</span>
+                    </li>
+                    <li>
+                      <span>Points to Discounts</span
+                      ><span class="st-pill st-no">✗</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="u-card able rw-card">
+                  <div class="rw-header">
+                    <div>
+                      <h3>Noon Academy</h3>
+                      <div class="rw-type">Social Live Learning</div>
+                    </div>
+                  </div>
+                  <ul class="rw-list">
+                    <li>
+                      <span>Egyptian K-12 Tracks</span
+                      ><span class="st-pill st-yes">✓</span>
+                    </li>
+                    <li>
+                      <span>In-Video Focus Quizzes</span
+                      ><span class="st-pill st-part">Live Only</span>
+                    </li>
+                    <li>
+                      <span>AI Summary &amp; Cards</span
+                      ><span class="st-pill st-no">✗</span>
+                    </li>
+                    <li>
+                      <span>Teacher AI Approval</span
+                      ><span class="st-pill st-no">✗</span>
+                    </li>
+                    <li>
+                      <span>Parent AI Portal</span
+                      ><span class="st-pill st-part">Limited</span>
+                    </li>
+                    <li>
+                      <span>Points to Discounts</span
+                      ><span class="st-pill st-part">XP Only</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="u-card able rw-card featured">
+                  <div class="rw-header">
+                    <div>
+                      <h3>3lam Platform</h3>
+                      <div class="rw-type">Our Solution</div>
+                    </div>
+                    <span class="rw-badge-star">ALL-IN-ONE</span>
+                  </div>
+                  <ul class="rw-list">
+                    <li>
+                      <span>Egyptian K-12 Tracks</span
+                      ><span class="st-pill st-3lam">✓</span>
+                    </li>
+                    <li>
+                      <span>In-Video Focus Quizzes</span
+                      ><span class="st-pill st-3lam">✓</span>
+                    </li>
+                    <li>
+                      <span>AI Summary &amp; Cards</span
+                      ><span class="st-pill st-3lam">✓</span>
+                    </li>
+                    <li>
+                      <span>Teacher AI Approval</span
+                      ><span class="st-pill st-3lam">✓</span>
+                    </li>
+                    <li>
+                      <span>Parent AI Portal</span
+                      ><span class="st-pill st-3lam">✓</span>
+                    </li>
+                    <li>
+                      <span>Points to Discounts</span
+                      ><span class="st-pill st-3lam">✓</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 17: BLOCK DIAGRAM (IMAGE DIAGRAM VIEWER) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Block Diagram"
+            data-slide-tag="07 · Block Diagram"
+          >
+            <header class="slide-header compact">
+              <span class="section-pill"
+                ><span class="dot"></span>07 · Block Diagram</span
+              >
+              <h2 class="slide-title">Block Diagram</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body">
+              <div class="diagram-top-tabs">
+                <div class="tab-group">
+                  <button class="tab-btn active">
+                    High-Level System Block Diagram
+                  </button>
+                </div>
+                <button class="zoom-hint-btn" data-zoom-target="stage-block">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  Zoom / Inspect
+                </button>
+              </div>
+
+              <div class="diagram-stage" id="stage-block">
+                <img
+                  src="./assets/diagrams/Block_Diagram.png"
+                  alt="Block Diagram"
+                  data-title="High-Level System Block Diagram"
+                />
+                <div class="diagram-fallback">
+                  <h4>Place Block Diagram Here</h4>
+                  <code>./assets/diagrams/Block_Diagram.png</code>
+                  <p>
+                    Drop your Block Diagram image into
+                    <strong>assets/diagrams/</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 18: SYSTEM DESIGN (IMAGE DIAGRAM VIEWER) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="System Design"
+            data-slide-tag="08 · System Design"
+          >
+            <header class="slide-header compact">
+              <span class="section-pill"
+                ><span class="dot"></span>08 · System Design</span
+              >
+              <h2 class="slide-title">System Design</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body">
+              <div class="diagram-top-tabs">
+                <div class="tab-group">
+                  <button class="tab-btn active">
+                    System Architecture &amp; Design
+                  </button>
+                </div>
+                <button
+                  class="zoom-hint-btn"
+                  data-zoom-target="stage-sysdesign"
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  Zoom / Inspect
+                </button>
+              </div>
+
+              <div class="diagram-stage" id="stage-sysdesign">
+                <img
+                  src="./assets/diagrams/System_Design.png"
+                  alt="System Design"
+                  data-title="System Architecture &amp; Design"
+                />
+                <div class="diagram-fallback">
+                  <h4>Place System Design Diagram Here</h4>
+                  <code>./assets/diagrams/System_Design.png</code>
+                  <p>
+                    Drop your System Design image into
+                    <strong>assets/diagrams/</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 19: SOLUTION APPROACH — TECHNOLOGY STACK ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Technology Stack & Tools"
+            data-slide-tag="09 · Solution Approach"
+          >
+            <header class="slide-header">
+              <span class="section-pill"
+                ><span class="dot"></span>09 · Solution Approach</span
+              >
+              <h2 class="slide-title">Technology Stack &amp; Tools</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body centered">
+              <div class="grid-4col">
+                <div class="u-card able tech-card">
+                  <div class="tech-cat-head"><h3>Frontend</h3></div>
+                  <div class="tech-items">
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#0284C7"
+                          stroke-width="1.8"
+                        >
+                          <circle cx="12" cy="12" r="2.2" fill="#0284C7" />
+                          <ellipse cx="12" cy="12" rx="10" ry="4.2" />
+                          <ellipse
+                            cx="12"
+                            cy="12"
+                            rx="10"
+                            ry="4.2"
+                            transform="rotate(60 12 12)"
+                          />
+                          <ellipse
+                            cx="12"
+                            cy="12"
+                            rx="10"
+                            ry="4.2"
+                            transform="rotate(120 12 12)"
+                          />
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>React.js</h4>
+                        <p>Fast web app for all 4 portals</p>
+                      </div>
+                    </div>
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg viewBox="0 0 24 24" fill="#0EA5E9">
+                          <path
+                            d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C13.4 10.84 14.53 12 17 12c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.6 7.16 14.47 6 12 6zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C8.4 16.84 9.53 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.6 13.16 9.47 12 7 12z"
+                          />
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>Tailwind CSS</h4>
+                        <p>Clean &amp; unified 3lam design</p>
+                      </div>
+                    </div>
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#1230CE"
+                          stroke-width="2"
+                        >
+                          <rect
+                            x="3"
+                            y="12"
+                            width="4"
+                            height="8"
+                            rx="1"
+                            fill="#1230CE"
+                          />
+                          <rect
+                            x="10"
+                            y="7"
+                            width="4"
+                            height="13"
+                            rx="1"
+                            fill="#131C3F"
+                          />
+                          <rect
+                            x="17"
+                            y="4"
+                            width="4"
+                            height="16"
+                            rx="1"
+                            fill="#EAB64A"
+                          />
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>Chart.js</h4>
+                        <p>Parent &amp; Admin progress charts</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="u-card able tech-card">
+                  <div class="tech-cat-head"><h3>Backend API</h3></div>
+                  <div class="tech-items">
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg viewBox="0 0 24 24" fill="#16A34A">
+                          <path
+                            d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.8 8 12 11.7 5.2 8 12 4.3zM5 9.8l6 3.3v6.5l-6-3.3V9.8zm8 9.8v-6.5l6-3.3v6.5l-6 3.3z"
+                          />
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>Node.js</h4>
+                        <p>Fast server runtime engine</p>
+                      </div>
+                    </div>
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg viewBox="0 0 24 24" fill="none">
+                          <text
+                            x="3"
+                            y="17"
+                            font-family="monospace"
+                            font-weight="800"
+                            font-size="13"
+                            fill="#131C3F"
+                          >
+                            EX
+                          </text>
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>Express.js</h4>
+                        <p>Clean REST API routes</p>
+                      </div>
+                    </div>
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#1230CE"
+                          stroke-width="2"
+                        >
+                          <rect x="4" y="11" width="16" height="9" rx="2" />
+                          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                          <circle
+                            cx="12"
+                            cy="15.5"
+                            r="1.4"
+                            fill="#EAB64A"
+                            stroke="none"
+                          />
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>JWT &amp; RBAC</h4>
+                        <p>Secure login &amp; role access</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="u-card able tech-card">
+                  <div class="tech-cat-head"><h3>Data &amp; Media</h3></div>
+                  <div class="tech-items">
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#0369A1"
+                          stroke-width="2"
+                        >
+                          <ellipse cx="12" cy="6" rx="8" ry="3" />
+                          <path d="M20 12c0 1.66-3.58 3-8 3s-8-1.34-8-3" />
+                          <path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6" />
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>MySQL (SQL)</h4>
+                        <p>14-table relational database</p>
+                      </div>
+                    </div>
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#DC2626"
+                          stroke-width="2"
+                        >
+                          <polygon
+                            points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"
+                            fill="#FEE2E2"
+                          />
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>Redis Cache</h4>
+                        <p>Fast sessions, streaks &amp; ranks</p>
+                      </div>
+                    </div>
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#1230CE"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"
+                          />
+                          <polygon
+                            points="10.5,11 15,13.5 10.5,16"
+                            fill="#EAB64A"
+                            stroke="none"
+                          />
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>Video Stream / CDN</h4>
+                        <p>Protected HLS video &amp; PDFs</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="u-card able tech-card">
+                  <div class="tech-cat-head"><h3>AI &amp; Tools</h3></div>
+                  <div class="tech-items">
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg viewBox="0 0 24 24" fill="#1230CE">
+                          <path
+                            d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"
+                          />
+                          <circle cx="19" cy="5" r="2" fill="#EAB64A" />
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>LLM AI API</h4>
+                        <p>Summaries, quizzes &amp; chatbots</p>
+                      </div>
+                    </div>
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#15803D"
+                          stroke-width="2"
+                        >
+                          <path
+                            d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"
+                          />
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>WhatsApp API</h4>
+                        <p>Parent-child account linking</p>
+                      </div>
+                    </div>
+                    <div class="tech-item">
+                      <div class="tech-logo">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#EA580C"
+                          stroke-width="2"
+                        >
+                          <circle cx="6" cy="6" r="2.5" />
+                          <circle cx="18" cy="6" r="2.5" />
+                          <circle cx="12" cy="18" r="2.5" />
+                          <path
+                            d="M6 8.5V11a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8.5M12 14v1.5"
+                          />
+                        </svg>
+                      </div>
+                      <div class="tech-info">
+                        <h4>MS Project &amp; Git</h4>
+                        <p>Planning &amp; team version control</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 20: PROTOTYPE PREVIEW (5 BUTTONS!) ==================== -->
+          <section
+            class="slide"
+            data-slide-title="Prototype Preview (5 Screens)"
+            data-slide-tag="09 · Solution Approach"
+          >
+            <header class="slide-header compact">
+              <span class="section-pill"
+                ><span class="dot"></span>09 · Solution Approach</span
+              >
+              <h2 class="slide-title">Interactive Prototype Preview</h2>
+              <div class="title-accent"><span></span><span></span></div>
+            </header>
+
+            <div class="slide-body">
+              <div class="diagram-top-tabs">
+                <div class="tab-group" data-switcher="stage-proto">
+                  <button
+                    class="tab-btn active"
+                    data-src="./assets/screenshots/1.jpg"
+                    data-title="Home &amp; Auth Prototype"
+                  >
+                    Home Screen
+                  </button>
+                  <button
+                    class="tab-btn"
+                    data-src="./assets/screenshots/2.jpg"
+                    data-title="Student Portal Prototype"
+                  >
+                    Login Page
+                  </button>
+                  <button
+                    class="tab-btn"
+                    data-src="./assets/screenshots/3.jpg"
+                    data-title="Parent Portal Prototype"
+                  >
+                    Register Page
+                  </button>
+                  <button
+                    class="tab-btn"
+                    data-src="./assets/screenshots/4.jpg"
+                    data-title="Teacher Portal Prototype"
+                  >
+                    Register Page Cont.
+                  </button>
+                  <button
+                    class="tab-btn"
+                    data-src="./assets/screenshots/5.jpg"
+                    data-title="Admin Panel Prototype"
+                  >
+                    Main Page
+                  </button>
+                </div>
+                <button class="zoom-hint-btn" data-zoom-target="stage-proto">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  Zoom / Inspect
+                </button>
+              </div>
+
+              <div class="diagram-stage" id="stage-proto">
+                <img
+                  src="./assets/screenshots/1.jpg"
+                  alt="Prototype Screenshot"
+                  data-title="Home &amp; Auth Prototype"
+                />
+                <div class="diagram-fallback">
+                  <h4>Place UI Prototype Screenshots Here</h4>
+                  <code>./assets/screenshots/home.png</code>
+                  <p>
+                    Drop your 5 screenshots named
+                    <strong
+                      >home.png, student.png, parent.png, teacher.png,
+                      admin.png</strong
+                    >
+                    into <strong>assets/screenshots/</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== SLIDE 21: CLOSING / THANK YOU ==================== -->
+          <section
+            class="slide closing-slide"
+            data-hide-logo="true"
+            data-slide-title="Thank You & Q&A"
+            data-slide-tag="Closing"
+          >
+            <div class="u-card closing-card">
+              <img src="./assets/logos/3lam-cover-logo.png" alt="3lam Logo" />
+              <div class="title-accent" style="margin: 4px 0 6px">
+                <span></span><span></span>
+              </div>
+              <h1>Thank You!</h1>
+              <p>We welcome your questions &amp; feedback</p>
+              <div class="qa-pill">Q &amp; A SESSION</div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Discreet Edge Navigation Chevrons -->
+    <button
+      class="edge-nav prev"
+      id="prevSlideBtn"
+      title="Previous Slide (←)"
+      aria-label="Previous Slide"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+      >
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+    <button
+      class="edge-nav next"
+      id="nextSlideBtn"
+      title="Next Slide (→)"
+      aria-label="Next Slide"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+      >
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+
+    <!--  -Only Quick Controls (Grid & Fullscreen) -->
+    <div class="floating-tools">
+      <button
+        class="tool-btn"
+        id="overviewBtn"
+        title="Slide Overview (G)"
+        aria-label="Slide Overview"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+        >
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+      </button>
+      <button
+        class="tool-btn"
+        id="fullscreenBtn"
+        title="Fullscreen (F)"
+        aria-label="Fullscreen"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+        >
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lightbox Zoom & Pan Modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+      <div class="lightbox-bar">
+        <div class="lightbox-title" id="lbTitle">Diagram Preview</div>
+        <div class="lightbox-controls">
+          <button class="lb-btn" id="lbZoomOut">−</button>
+          <button class="lb-btn" id="lbReset">
+            <span id="lbScaleLabel">100%</span>
+          </button>
+          <button class="lb-btn" id="lbZoomIn">+</button>
+          <button class="lb-btn close-btn" id="lbClose">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-viewport" id="lbViewport">
+        <img id="lbImg" src="" alt="Zoomed Diagram" />
+      </div>
+    </div>
+
+    <!-- Slide Overview Grid Modal (Press G) -->
+    <div
+      class="overview-modal"
+      id="overviewModal"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="overview-header">
+        <h2>Jump to Slide</h2>
+        <button class="lb-btn close-btn" id="closeOverviewBtn">
+          Close (Esc)
+        </button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <script src="./script.js"></script>
+    <script>
+      // Auto-try .jpg / .jpeg / .webp if user saves character poses in any format instead of .png
+      document.querySelectorAll('.char-img-slot img').forEach((img) => {
+        const orig = img.getAttribute('src');
+        if (!orig) return;
+        const base = orig.replace(/\.(png|jpg|jpeg|webp)$/i, '');
+        const exts = ['.png', '.jpg', '.jpeg', '.webp'];
+        let attempt = 0;
+        img.addEventListener('error', function retryExt() {
+          attempt++;
+          if (attempt < exts.length) {
+            img.src = base + exts[attempt];
+          } else {
+            img.removeEventListener('error', retryExt);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

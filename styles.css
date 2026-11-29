@@ -1614,3 +1614,241 @@ body.hide-corner-logo .fixed-logo {
   font-size: 11.5px;
   color: var(--muted);
 }
+
+
+/* Support user's .able class seamlessly with zero hover movement */
+.u-card.able:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(18, 48, 206, 0.24);
+}
+
+.grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* =========================================================
+   CHARACTER IMAGE SLOT (PNG Pose with Automatic SVG Fallback)
+   ========================================================= */
+.char-img-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.char-img-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+}
+
+.char-img-slot .char-svg-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   SLIDE 3: SCENARIO-BASED PROBLEM DEFINITION (3 SCENES + BRIDGE)
+   ========================================================= */
+.scenario-card {
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.scenario-visual {
+  height: 155px;
+  border-radius: 14px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.scenario-visual .char-img-slot {
+  width: 140px;
+  height: 140px;
+}
+
+.scenario-visual .char-svg-fallback svg {
+  width: 112px;
+  height: 112px;
+}
+
+.scene-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.scene-tag.blue { background: var(--blue-soft); color: var(--blue); }
+.scene-tag.gold { background: var(--gold-soft); color: #9A6700; }
+.scene-tag.red  { background: var(--red-soft); color: var(--red); }
+
+.scenario-quote {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.32;
+}
+
+.scenario-desc {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.scenario-bridge {
+  margin-top: 20px;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.scenario-bridge span {
+  color: var(--blue);
+}
+
+/* =========================================================
+   SLIDES 6–9: SINGLE PORTAL PER SLIDE (SPACIOUS SIDE CHARACTER + FEATURES)
+   ========================================================= */
+.portal-single-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.portal-char-card {
+  padding: 32px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.portal-pose-frame {
+  width: 280px;
+  height: 310px;
+  border-radius: 20px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.portal-pose-frame .char-img-slot {
+  width: 100%;
+  height: 100%;
+}
+
+.portal-pose-frame .char-svg-fallback svg {
+  width: 190px;
+  height: 190px;
+}
+
+.portal-char-card h3 {
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.portal-role-badge {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.portal-role-badge.gold {
+  background: var(--gold-soft);
+  color: var(--navy);
+}
+
+.portal-role-badge.navy {
+  background: #DCE3EE;
+  color: var(--navy);
+}
+
+.portal-features-card {
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.portal-features-title {
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--navy);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.portal-list-spacious {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.portal-list-spacious li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  font-size: 17px;
+  line-height: 1.52;
+  color: var(--text);
+}
+
+.portal-list-spacious li::before {
+  content: '▸';
+  color: var(--bullet, var(--blue));
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.52;
+  flex-shrink: 0;
+}
+
+.portal-list-spacious strong {
+  color: var(--navy);
+  font-weight: 700;
+}
